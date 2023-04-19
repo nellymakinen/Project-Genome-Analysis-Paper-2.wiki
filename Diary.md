@@ -1,0 +1,1 @@
+This page is dedicated to show day-to-day specifics when working on the project.
