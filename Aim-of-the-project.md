@@ -1,1 +1,0 @@
-Following will include the aim of this project:
