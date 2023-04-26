@@ -1,6 +1,6 @@
 This page is dedicated to show day-to-day specifics when working on the project.
 
-### 13/4:
+##### 13/4:
 Created local respiratory through Uppmax and created the folder genome_analyses. "Copied" raw data through soft links to my home directory, in the directory "2_Christel_2017"
 
 ### 16/4:
