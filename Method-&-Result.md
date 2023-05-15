@@ -25,19 +25,19 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 
 # Result
 ## Prokka:
-contigs: 3
-bases: 2675032
-CDS: 2653
-CRISPR: 1
-rRNA: 6
-tRNA: 49
-tmRNA: 1
+- contigs: 3
+- bases: 2675032
+- CDS: 2653
+- CRISPR: 1
+- rRNA: 6
+- tRNA: 49
+- tmRNA: 1
 
 ## Quast:
-No. of contigs: 3
-GC (%): 54.05
-N50: 2581413
-Largest contig: 2581413
+- No. of contigs: 3
+- GC (%): 54.05
+- N50: 2581413
+- Largest contig: 2581413
 
 
 
