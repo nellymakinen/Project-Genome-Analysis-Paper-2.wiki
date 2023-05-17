@@ -163,16 +163,28 @@ As quality check, comparison of my assembled genome with the reference genome ca
 
 ***
 
-## BWA
-
-***
-
-## HTSeq
-
-***
-
 ## DESeq2
-PNG's
+
+**MA plot**
+
+![MA_plot_only_1_file](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/e467732d-65ce-4545-840a-efa2a8348d0e)
+
+**Volcano Plot**
+
+![Volcano_plot](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/05915a06-816a-478c-bfd6-30754f0c5994)
+
+**PCA plot**
+
+![PCA_plot_1_file](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/e5605443-49d8-4f54-b77b-a48f363e011d)
+
+**Heatmap plot**
+
+![heatmap_plot_1_file](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/b9fb4043-686f-47c5-92dc-5ce896469c8a)
+
+`> cat("Number of upregulated genes: ", num_upregulated, "\n")`
+**Number of upregulated genes:  360**
+`> cat("Number of downregulated genes: ", num_downregulated, "\n")`
+**Number of downregulated genes:  367**
 
 ***
 
