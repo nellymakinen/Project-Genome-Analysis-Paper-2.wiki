@@ -104,28 +104,31 @@ HTSeq (High-Throughput Sequencing Analysis) is a widely used Python library and 
 ***
 
 ## DESeq2
-The primary purpose of DESeq2 is to perform robust and accurate differential expression analysis by accounting for the inherent variability and noise in RNA-seq data. It addresses challenges associated with RNA-seq data, such as read count variability, library size differences, and the presence of outliers, to provide reliable and statistically sound results.
+The primary purpose of DESeq2 is to perform robust and accurate differential expression analysis by accounting for the inherent variability and noise in RNA-seq data. It addresses challenges associated with RNA-seq data, such as read count variability, library size differences, and the presence of outliers, to provide reliable and statistically sound results. The implementation of DESeq2 in R studio generated different plots which show statistics of the differential analysis, and can be found under Results - DESeq2.
 
 ***
 
 # Results
 
 ## Trimmomatic
-Trimmomatic was applied to raw RNA data and resulted in several files containing paired sequences, both forward and reversed paired, as well as files containing the unpaired sequences. The results theirself were not analyzed, but used as input in the FastQC analysis.
+Trimmomatic was applied to raw RNA data and resulted in several files containing paired sequences, both forward and reversed paired, as well as files containing the unpaired sequences. The results theirself were not analyzed, but used as input in the _FastQC_ analysis.
 
 ***
 
 ## FastQC
-FastQC was conducted for both my own trimmed reads and the raw RNA reads. The included plots are a few of many, but which show the change in quality accurately. The comparison of such are found here:
-**Trimmed results**
+FastQC was conducted for both my own trimmed reads and the raw RNA reads. The included plots are a few of many, but which show the change in quality accurately. The comparison of such are found here:  
+
+**Trimmed results**  
+
 ![sequence_length_distribution](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/44ce88fa-d626-4867-bd79-919d46eb2a40)
 ![per_base_quality](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/003105fe-53ad-46ee-bb71-e39b90cac6a1)
 
-**Not trimmed results**
+**Not trimmed results**  
+
 ![sequence_length_distribution](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/47c9ac60-86bb-49f3-8815-147f50007844)
 ![per_base_quality](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/a8a9ca92-f218-446b-91cd-352e2055a078)
 
-When comparing the two different results we can see that we enhance quality of RNA reads when using trimmomatic on the raw RNA reads. 
+When comparing the two different results we can see that we enhance quality of RNA reads when using trimmomatic on the raw RNA reads. These four figures provide valuable insights. The top plot for either trimmed or not trimmed reads, respectively, we observe the distribution of sequence lengths, while the lower plots for corresponding results, we can assess the overall quality at each position within the reads. Prior to trimming, the sequence length distribution shows distinct peaks with lengths differing by only 2 nucleotides. This pattern likely arises from the inherent sequencing technology used by Illumina, which produces reads of specific lengths. When examining the quality report, we observe a decrease in quality towards the end of the sequences, which is expected before trimming. During the trimming process, sequences are cleansed of low-quality regions, including adapters. Comparing these figures to the post-trimming results, we observe a significant change in the sequence distribution. The reads now span a range of approximately 40 bp to 120 bp, indicating the removal of longer reads with poorer quality. This improvement is also evident in the quality figure, where the quality of bases towards the end of the sequences has significantly increased.
 
 ***
 
@@ -139,6 +142,8 @@ The result from the run of Canu include several files of the assembled contigs i
 |----------|----------|----------|----------|----------|----------|
 |   3   |   2675032 |   2653 | 6 | 49 | 1 |
 
+With Prokka, I found 2653 Coding Sequences, which can be compared to the 2541 that was found in the article. 
+
 ***
 
 ## Quast
@@ -148,13 +153,15 @@ The result from the run of Canu include several files of the assembled contigs i
 
 [Link to plots and statistics from Quast](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/02_assembly_evaluation/report.pdf)
 
+The largest contig found from the article was 2569357 bp which correspond well to my results too.
+
 ***
 
 ## Artemis
 The original version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_orig.png). 
 The cleaned up version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_clean.png).
 
-As quality check, comparison of my assembled genome with the reference genome can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comparison_999.png)
+As quality check, comparison of my assembled genome with the reference genome can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comparison_999.png). The long matching sequences gives a confirmation of that my contig assembly worked as it should. 
 
 ***
 
@@ -182,5 +189,11 @@ As quality check, comparison of my assembled genome with the reference genome ca
 **Number of downregulated genes:  367**
 
 ***
+
+# Conclusion
+We can conclude from this project as well as its various analyses and results that the species might have the adaptability within its genome to change the expression level of certain genes in order to accommodate to its environment and thrive. Comparisons of mRNA transcripts and protein concentrations between cultures grown continously and with mineral (CuFeS2) revealed adaptations in Leptospirillum ferriphilumT during chalcopyrite growth, including increased expression of genes related to heavy metal resistance.
+
+# Reference
+Christel, S., Herold, M., Bellenberg, S., El Hajjami, M., Buetti-Dinh, A., Pivkin, I. V., Sand, W., Wilmes, P., Poetsh., Dopson, M. 2018. Multi-omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species Leptospirillum ferriphilum. Applied and Environmental Microbiology. 84(3). doi:10.1128/aem.02091-17.
 
 
