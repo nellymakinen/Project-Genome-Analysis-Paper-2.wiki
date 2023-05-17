@@ -1,6 +1,9 @@
 # Method
 ## FastQC
 FastQC serves as a valuable initial step in the analysis pipeline for quality control of sequencing data and generates an HTML report that presents the quality control results. These results include graphical visualizations, such as box plots, line plots, and histograms, along with textual summaries and warnings about potential problems in the data.
+
+***
+
 #### Command:
 `fastqc -t 2 $data -o $output`
 where `-t` stands for X
