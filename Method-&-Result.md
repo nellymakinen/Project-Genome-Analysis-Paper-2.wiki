@@ -1,6 +1,9 @@
 # Method
 ## FastQC
 FastQC serves as a valuable initial step in the analysis pipeline for quality control of sequencing data and generates an HTML report that presents the quality control results. These results include graphical visualizations, such as box plots, line plots, and histograms, along with textual summaries and warnings about potential problems in the data.
+####Command:
+'fastqc -t 2 $data -o $output'
+
 
 ## Trimmomatic
 The main purpose of Trimmomatic is to remove various types of unwanted sequences from the raw sequencing data, including adapter sequences, low-quality reads, and regions of low sequencing depth. Trimmomatic offers several key functionalities, Adapter Trimming, Quality Trimming, Read Filtering and Paired-End Read Alignment. For this project, the software will be run with paired-end mode, where Trimmomatic supports paired-end sequencing data and ensures that the paired reads remain synchronized throughout the trimming process.
