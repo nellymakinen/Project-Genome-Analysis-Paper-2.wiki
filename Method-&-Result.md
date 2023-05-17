@@ -18,13 +18,7 @@ LEADING:3 TRAILING:3 MINLEN:40 MAXINFO:40:0.5`
 ## Canu
 The primary purpose of Canu is to assemble long-read sequencing data into contiguous sequences called contigs, which represent segments of the genome. Canu achieves this by employing a combination of error correction, read trimming, and de novo assembly algorithms. Canu supports various input file formats, including FASTQ and FASTA, and offers options to customize the assembly process based on the specific characteristics of the data and the desired output. 
 #### Command:
-`canu \
--p 01_01_assembly_canu \
--d /home/nelmak/Project-Genome-Analysis-Paper-2/genome_analyses/analyses/01_genome_assembly \
-genomeSize=2.4m \
--useGrid=false -maxThreads=4 \
--pacbio \
-/home/nelmak/2_Christel_2017/DNA_raw_data/*`
+`canu -p 01_01_assembly_canu -d /home/nelmak/Project-Genome-Analysis-Paper-2/genome_analyses/analyses/01_genome_assembly genomeSize=2.4m -useGrid=false -maxThreads=4 -pacbio /home/nelmak/2_Christel_2017/DNA_raw_data/*`
 
 ## Prokka
 The primary purpose of Prokka is to provide a streamlined and user-friendly approach to genome annotation, allowing researchers to quickly obtain comprehensive annotations for prokaryotic genomes. It integrates multiple bioinformatics tools and databases to perform various annotation steps, including gene prediction, functional annotation, and annotation visualization.
@@ -44,12 +38,7 @@ The primary purpose of BWA is to align high-throughput sequencing data, such as 
 ## HTSeq
 HTSeq (High-Throughput Sequencing Analysis) is a widely used Python library and tool for analyzing high-throughput sequencing data, particularly RNA sequencing (RNA-seq) data. It provides functionalities to process and analyze sequencing data, specifically counting the number of reads mapped to genomic features, such as genes or exons.
 #### Command:
-`for F in ERR2036629 ERR2036630 ERR2036631 ERR2036632 ERR2036633
-do
-htseq-count -r pos -i ID -s reverse -t CDS -f bam \
-${bam_files}${F}_1P.bam $gff_file > ${out}${F}.txt
-
-done`
+`htseq-count -r pos -i ID -s reverse -t CDS -f bam ${bam_files}${F}_1P.bam $gff_file > ${out}${F}.txt`
 
 ## DESeq2
 The primary purpose of DESeq2 is to perform robust and accurate differential expression analysis by accounting for the inherent variability and noise in RNA-seq data. It addresses challenges associated with RNA-seq data, such as read count variability, library size differences, and the presence of outliers, to provide reliable and statistically sound results.
