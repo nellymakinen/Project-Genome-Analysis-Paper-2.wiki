@@ -90,14 +90,14 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 # Result
 ## Prokka:
 | Contigs | bases | CDS | rRNA | tRNA| tmRNA|
-|----------|----------|----------|
+|----------|----------|----------|----------|----------|----------|
 |   3   |   2675032 |   2653 | 6 | 49 | 1 |
 
 ***
 
 ## Quast:
 | Contigs | GC (%) | N50 | Largest contig |
-|----------|----------|----------|
+|----------|----------|----------|----------|
 |   3   |   54.05 |   2581413 | 2581413 | 
 
 [Link to plots and statistics from Quast - GC content, Cumulative length](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/02_assembly_evaluation/report.pdf)
