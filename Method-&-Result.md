@@ -5,7 +5,7 @@ The main purpose of Trimmomatic is to remove various types of unwanted sequences
 
 ***
 
-#### Command:
+**Command:**
 `trimmomatic PE -phred33 $forward_file $reverse_file \
 "${code}"results/"${sample_file/_1/_1P}" "${code}"results/"${sample_file/_1/_1U}" "${code}"results/"${sample_file/_1/_2P}" "${code}"results/"${sample_file/_1/_2U}" \
 ILLUMINACLIP:$adapter_path:2:30:10 \
@@ -20,7 +20,7 @@ FastQC was executed after trimming of the RNA reads and compared to FastQC resul
 
 ***
 
-#### Command:
+**Command:**
 `fastqc -t 2 $data -o $output`
 where `-t` stands for X
 `$data` gives the path to the results from my own trimming for the fastQC run for trimmed reads, and the path to the raw RNA reads for the fastQC run with the untrimmed reads
@@ -32,7 +32,7 @@ The primary purpose of Canu is to assemble long-read sequencing data into contig
 
 ***
 
-#### Command:
+**Command:**
 `canu -p 01_01_assembly_canu -d /home/nelmak/Project-Genome-Analysis-Paper-2/genome_analyses/analyses/01_genome_assembly genomeSize=2.4m -useGrid=false -maxThreads=4 -pacbio /home/nelmak/2_Christel_2017/DNA_raw_data/*`
 
 ***
@@ -42,7 +42,7 @@ The primary purpose of Prokka is to provide a streamlined and user-friendly appr
 
 ***
 
-#### Command:
+**Command:**
 `prokka --outdir $output --force $file_name`
 
 ***
@@ -52,7 +52,7 @@ The primary purpose of Quast is to provide detailed and informative reports that
 
 ***
 
-#### Command:
+**Command:**
 `quast.py -o $output_directory $file`
 
 ***
@@ -62,7 +62,7 @@ The primary purpose of BWA is to align high-throughput sequencing data, such as 
 
 ***
 
-#### Command:
+**Command:**
 `bwa mem -t 4 $genome $left_read $right_read | samtools sort -@ 4 -o $output/${file_id}.bam`
 
 ***
@@ -72,7 +72,7 @@ HTSeq (High-Throughput Sequencing Analysis) is a widely used Python library and 
 
 ***
 
-#### Command:
+**Command:**
 `htseq-count -r pos -i ID -s reverse -t CDS -f bam ${bam_files}${F}_1P.bam $gff_file > ${out}${F}.txt`
 
 ***
@@ -82,20 +82,33 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 
 ***
 
-#### Command:
+**Command:**
 
 ***
 
 
-# Result
-## Prokka:
+# Results
+
+## Trimmomatic
+
+***
+
+## FastQC
+
+***
+
+## Canu
+
+***
+
+## Prokka
 | Contigs | bases | CDS | rRNA | tRNA| tmRNA|
 |----------|----------|----------|----------|----------|----------|
 |   3   |   2675032 |   2653 | 6 | 49 | 1 |
 
 ***
 
-## Quast:
+## Quast
 | Contigs | GC (%) | N50 | Largest contig |
 |----------|----------|----------|----------|
 |   3   |   54.05 |   2581413 | 2581413 | 
@@ -104,7 +117,7 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 
 ***
 
-## Artemis:
+## Artemis
 The original version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_orig.png)
 The cleaned up version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_clean.png)
 
@@ -112,7 +125,15 @@ As quality check, comparison of my assembled genome with the reference genome ca
 
 ***
 
-## DESeq2:
+## BWA
+
+***
+
+## HTSeq
+
+***
+
+## DESeq2
 PNG's
 
 ***
