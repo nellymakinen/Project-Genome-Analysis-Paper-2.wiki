@@ -12,6 +12,12 @@ ILLUMINACLIP:$adapter_path:2:30:10 \
 SLIDINGWINDOW:4:15 \
 LEADING:3 TRAILING:3 MINLEN:40 MAXINFO:40:0.5`
 
+`PE`: Indicates that the input data is paired-end reads.
+`-phred33`: Specifies the quality score encoding used in the input data.
+`$forward_file` and `$reverse_file`: Variables representing the paths or filenames of the input paired-end FASTQ files. These files contain the forward and reverse reads, respectively.
+`ILLUMINACLIP:$adapter_path:2:30:10`: Specifies adapter sequences to be removed from the reads using IlluminaClip. `$adapter_path` represents the path or filename of a file containing adapter sequences. The numbers `2:30:10` indicate the seed mismatches allowed, palindrome clipping, and simple clipping thresholds, respectively.
+`SLIDINGWINDOW:4:15`: Performs sliding window trimming. This means that if the average quality within a window of size 4 falls below a threshold of 15, the bases in that window are trimmed.
+
 ***
 
 ## FastQC
@@ -22,8 +28,9 @@ FastQC was executed after trimming of the RNA reads and compared to FastQC resul
 
 **Command:**
 `fastqc -t 2 $data -o $output`
-where `-t` stands for X
-`$data` gives the path to the results from my own trimming for the fastQC run for trimmed reads, and the path to the raw RNA reads for the fastQC run with the untrimmed reads
+`-t`: Decides how many cores will be used, in this case 2.
+`$data`: Decides the path to the results from my own trimming for the fastQC run for trimmed reads, as well as the path to the raw RNA reads for the fastQC run with the untrimmed reads.
+`-o`: Decides to which directory the results should be filed. 
 
 ***
 
@@ -34,6 +41,12 @@ The primary purpose of Canu is to assemble long-read sequencing data into contig
 
 **Command:**
 `canu -p 01_01_assembly_canu -d /home/nelmak/Project-Genome-Analysis-Paper-2/genome_analyses/analyses/01_genome_assembly genomeSize=2.4m -useGrid=false -maxThreads=4 -pacbio /home/nelmak/2_Christel_2017/DNA_raw_data/*`
+`-p`: Decides the name of the assembly.
+`-d`: Decides the output directory of the results.
+`genomeSize`: Decides the approximate size of the genome. 
+`useGrid`: Defined as false in order for the software to be able to run as a batch job on UPPMAX.
+`-maxThreads`: Defines the number of cores to be used by the software, in this case 4 cores were used.
+`-pacbio`: Specifies that the reads found in the input files are from PacBio.
 
 ***
 
@@ -54,6 +67,7 @@ The primary purpose of Quast is to provide detailed and informative reports that
 
 **Command:**
 `quast.py -o $output_directory $file`
+`-o`: Decides the output directory of the results. 
 
 ***
 
@@ -65,6 +79,10 @@ The primary purpose of BWA is to align high-throughput sequencing data, such as 
 **Command:**
 `bwa mem -t 4 $genome $left_read $right_read | samtools sort -@ 4 -o $output/${file_id}.bam`
 
+`mem`: Was used since the reads in question are ~100bp.
+`-t / -@`: Gives the number of cores that are to be used by the program, I chose 4 cores in this case.
+`-o`: Decides output file
+
 ***
 
 ## HTSeq
@@ -75,6 +93,11 @@ HTSeq (High-Throughput Sequencing Analysis) is a widely used Python library and 
 **Command:**
 `htseq-count -r pos -i ID -s reverse -t CDS -f bam ${bam_files}${F}_1P.bam $gff_file > ${out}${F}.txt`
 
+`-r`: Decides how the files will be sorted, in this case by position.
+`-i`: Decides feature ID from the .gff file to uniquely identify these features
+`-s`: Decides whether or not a feature is specific to a strand or not. 
+`-t`: Decides the feature type to be analyzed. Coding sequences will be used since they give rise to these RNA reads.
+`-f`: Format of the input data, in this case we will use bam files.
 ***
 
 ## DESeq2
@@ -90,14 +113,26 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 # Results
 
 ## Trimmomatic
+Trimmomatic was applied to raw RNA data and resulted in several files containing paired sequences, both forward and reversed paired, as well as files containing the unpaired sequences. The results theirself were not analyzed, but used as input in the FastQC analysis.
 
 ***
 
 ## FastQC
+FastQC was conducted for both my own trimmed reads and the raw RNA reads. The included plots are a few of many, but which show the change in quality accurately. The comparison of such are found here:
+**Trimmed results**
+![sequence_length_distribution](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/44ce88fa-d626-4867-bd79-919d46eb2a40)
+![per_base_quality](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/003105fe-53ad-46ee-bb71-e39b90cac6a1)
+
+**Not trimmed results**
+![sequence_length_distribution](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/47c9ac60-86bb-49f3-8815-147f50007844)
+![per_base_quality](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/assets/92375115/a8a9ca92-f218-446b-91cd-352e2055a078)
+
+When comparing the two different results we can see that we enhance quality of RNA reads when using trimmomatic on the raw RNA reads. 
 
 ***
 
 ## Canu
+The result from the run of Canu include several files of the assembled contigs in different formats, as well as the fasta file for the unassembled fasta sequence. This result serves as the input for both Prokka and Quast, which are used for quality checking and will thus be discussed in later sections, see _Prokka_ and _Quast_.
 
 ***
 
@@ -113,13 +148,13 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 |----------|----------|----------|----------|
 |   3   |   54.05 |   2581413 | 2581413 | 
 
-[Link to plots and statistics from Quast - GC content, Cumulative length](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/02_assembly_evaluation/report.pdf)
+[Link to plots and statistics from Quast](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/02_assembly_evaluation/report.pdf)
 
 ***
 
 ## Artemis
-The original version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_orig.png)
-The cleaned up version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_clean.png)
+The original version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_orig.png). 
+The cleaned up version of comparison with ferroxidans can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comp_with_ferroxidans_clean.png).
 
 As quality check, comparison of my assembled genome with the reference genome can be found [here](https://github.com/nellymakinen/Project-Genome-Analysis-Paper-2/blob/main/genome_analyses/analyses/04_blast_comparison/comparison_999.png)
 
