@@ -108,11 +108,6 @@ The primary purpose of DESeq2 is to perform robust and accurate differential exp
 
 ***
 
-**Command:**
-
-***
-
-
 # Results
 
 ## Trimmomatic
