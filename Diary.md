@@ -12,3 +12,13 @@ Revised and finished initial project plan. Connected the remote repository to th
 ##### 26/4: Update
 Updated the remote repository, uploaded the previous used codes for this project. 
 
+**...**
+**...**
+**...**
+
+#### 16/5: DESeq2
+Working on getting the R_script to work
+
+#### 17/5: DESeq2
+Finalizing DESeq results in form of plots, finishing wiki page and uploading necessary results and code to Github.
+
